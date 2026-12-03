@@ -23,6 +23,14 @@ EOT
     ])
     error_message = "must be a valid UUID"
   }
-  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.datadog_monitor_sso_configurations : (
+        contains(["Disable", "Enable", "Existing", "Initial"], v.single_sign_on)
+      )
+    ])
+    error_message = "must be one of: Disable, Enable, Existing, Initial"
+  }
+  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
