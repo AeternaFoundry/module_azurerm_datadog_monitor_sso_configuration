@@ -29,6 +29,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.datadog_monitor_sso_configurations : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.datadog_monitor_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.datadog_monitor_sso_configurations : (
         can(regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", v.enterprise_application_id))
       )
     ])
@@ -40,8 +48,7 @@ EOT
         contains(["Disable", "Enable", "Existing", "Initial"], v.single_sign_on)
       )
     ])
-    error_message = "must be one of: Disable, Enable, Existing, Initial"
+    error_message = "must be one of: \"Disable\", \"Enable\", \"Existing\", \"Initial\""
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
